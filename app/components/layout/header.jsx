@@ -33,24 +33,44 @@ const Header = () => {
         </a>
 
         <nav className="hidden md:flex gap-5" id="tabs">
-          <a href="#about" className="hover:text-foreground transition-colors text-muted-foreground" data-section="home">
+          <a
+            href="#about"
+            className="hover:text-foreground transition-colors text-muted-foreground"
+            data-section="home"
+          >
             about.tsx
           </a>
-          <a href="#skills" className="hover:text-foreground transition-colors text-muted-foreground" data-section="skills">
+          <a
+            href="#skills"
+            className="hover:text-foreground transition-colors text-muted-foreground"
+            data-section="skills"
+          >
             stack.json
           </a>
-          <a href="#projects" className="hover:text-foreground transition-colors text-muted-foreground" data-section="projects">
+          <a
+            href="#projects"
+            className="hover:text-foreground transition-colors text-muted-foreground"
+            data-section="projects"
+          >
             projects/
           </a>
-          <a href="#experience" className="hover:text-foreground transition-colors text-muted-foreground" data-section="about">
+          <a
+            href="#experience"
+            className="hover:text-foreground transition-colors text-muted-foreground"
+            data-section="about"
+          >
             experience
           </a>
-          <a href="#contact" className="hover:text-foreground transition-colors text-muted-foreground" data-section="contact">
+          <a
+            href="#contact"
+            className="hover:text-foreground transition-colors text-muted-foreground"
+            data-section="contact"
+          >
             contact.sh
           </a>
         </nav>
 
-        
+        <a
           href="#contact"
           className="group inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
         >
