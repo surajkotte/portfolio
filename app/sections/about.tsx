@@ -142,7 +142,7 @@ const About = () => {
               ,
               <span className="text-[var(--amber)]">
                 &apos;System Design&apos;
-              </span>,
+              </span> ]
             </div>
             <div className="leading-6.5 whitespace-pre">
               &nbsp;&nbsp;<span className="text-[var(--violet)]">location</span>
