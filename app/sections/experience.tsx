@@ -1,99 +1,178 @@
-import React from "react";
-import { Calendar } from "lucide-react";
+import type { ReactNode } from "react";
+import { Calendar, MapPin } from "lucide-react";
 
-const Experience = () => {
-  const experiences = [
-    {
-      role: "Software Engineer",
-      company: "OpenText",
-      period: "Jan 2024 — Apr 2026",
-      desc: "Built a Supervised Agentic AI solution with LangGraph automating approval graph generation, invoice approval, and data synthesis, boosting team productivity by 50%. Built LangGraph-orchestrated RAG pipelines that cut support ticket resolution time by 40%, and collaborated on a modular React UI for plug-and-play AI agent integration.",
-      highlights: [
-        "LangGraph",
-        "LangChain",
-        "RAG",
-        "Agentic AI",
-        "React",
-        "RESTful APIs",
-      ],
-    },
-    {
-      role: "Associate Software Engineer",
-      company: "OpenText",
-      period: "Apr 2022 — Jan 2024",
-      desc: "Worked on Vendor Invoice Management (VIM) in Hyderabad, applying logic modules, module pool programming, and function modules to streamline invoice workflows. Built ALV reports and dialog programming solutions, developed a custom ALV report comparing CDS vs. non-CDS views to cut QA effort, and led deployment and support of the VIM Web Approval Portal.",
-      highlights: ["SAP", "ABAP", "VIM", "ALV Reports", "CDS Views"],
-    },
-    {
-      role: "Development Engineer Intern",
-      company: "OpenText",
-      period: "Jan 2022 — Mar 2022",
-      desc: "Used OpenText File Intelligence to identify, collect, and analyze data from multiple sources for data-driven decision-making. Designed Selenium-based automation scripts in Java to improve test coverage, reliability, and repeatability across environments.",
-      highlights: ["Selenium", "Java", "Test Automation", "File Intelligence"],
-    },
-  ];
+type PositionProps = {
+  role: string;
+  company: string;
+  location?: string;
+  period: string;
+  highlights: string[];
+  children: ReactNode;
+};
+
+function Position({
+  role,
+  company,
+  location,
+  period,
+  highlights,
+  children,
+}: PositionProps) {
+  return (
+    <li className="group relative mt-6 pl-5 first:mt-0 sm:pl-10 md:-mt-32 md:w-1/2 md:first:mt-0 md:odd:pr-10 md:odd:pl-0 md:even:ml-auto">
+      <span
+        aria-hidden="true"
+        className="absolute top-8 left-0 h-px w-5 bg-neon/35 sm:w-10 md:group-odd:right-0 md:group-odd:left-auto"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-8 left-0 size-3 -translate-1/2 rounded-full bg-neon ring-4 ring-background md:group-odd:left-full"
+      />
+      <article className="glass space-y-4 rounded-2xl p-4 text-left transition-colors hover:border-neon/40 sm:p-6">
+        <div>
+          <div className="flex items-center gap-2 font-mono text-xs text-neon">
+            <Calendar aria-hidden="true" size={15} />
+            {period}
+          </div>
+          <h3 className="mt-3 font-display text-xl font-semibold leading-tight tracking-tight xl:text-2xl">
+            {role}
+          </h3>
+          <p className="mt-1.5 text-[15px] font-medium">{company}</p>
+          {location && (
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin aria-hidden="true" size={14} />
+              {location}
+            </p>
+          )}
+        </div>
+
+        <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed text-slate-300 marker:text-neon [&_strong]:font-semibold [&_strong]:text-foreground">
+          {children}
+        </ul>
+
+        <ul aria-label="Technologies" className="flex flex-wrap gap-2">
+          {highlights.map((name) => (
+            <li
+              key={name}
+              className="rounded-md bg-secondary px-2 py-1 font-mono text-[11px] text-slate-300"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      </article>
+    </li>
+  );
+}
+
+export default function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6 py-28">
-      <div className="mb-14">
+      <div className="mb-8 sm:mb-12">
         <div className="font-mono text-xs uppercase tracking-widest text-neon">
           / experience
         </div>
-        <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-          Where I've spent my time.
+        <h2 className="mt-3 text-balance font-display text-4xl font-semibold tracking-tight md:text-5xl">
+          Where I&apos;ve spent my time.
         </h2>
       </div>
 
-      <div className="relative">
-        <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-neon/60 via-neon-2/40 to-transparent md:left-1/2 md:-translate-x-1/2" />
+      <ol className="relative before:absolute before:top-8 before:bottom-0 before:left-0 before:w-px before:bg-gradient-to-b before:from-neon/60 before:via-neon-2/40 before:to-transparent md:before:left-1/2">
+        <Position
+          role="Developer & Consultant"
+          company="Johannes Auer IT Consulting"
+          location="Passau, Germany"
+          period="Sep 2026 — Present"
+          highlights={["SAP", "AIxVIM", "LLMs", "Azure OpenAI"]}
+        >
+          <li>
+            Developed <strong>AIxVIM</strong>, an LLM-based extraction layer for
+            an SAP product. It uses context to identify invoice header fields and
+            line items across languages and layouts without OCR templates or
+            layout training.
+          </li>
+          <li>
+            Built multilingual review screens and added per-document monitoring
+            of process, status, runtime, and usage.
+          </li>
+          <li>
+            Supported cloud deployments with Azure OpenAI and fully on-premises
+            installations. AIxVIM processes invoices in
+            <strong> about 10 seconds per document</strong>.
+          </li>
+          <li>
+            Advise customers, configure their systems, and develop custom
+            features.
+          </li>
+        </Position>
 
-        {experiences.map((exp, i) => (
-          <div
-            key={exp.company+i}
-            className="relative mb-12 last:mb-0 md:mb-0 md:grid md:grid-cols-2 md:gap-8"
-          >
-            <div
-              className={[
-                "animate-on-scroll pl-12 md:pl-0",
-                i % 2 === 0
-                  ? "md:pr-12 md:text-right"
-                  : "md:col-start-2 md:pl-12",
-              ].join(" ")}
-            >
-              <div className="glass relative rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1 hover:border-neon/40">
-                <div className="mb-2 flex items-center gap-2 font-mono text-xs text-neon">
-                  <Calendar className="h-3.5 w-3.5" />
-                  {exp.period}
-                </div>
-                <h3 className="font-display text-xl font-semibold tracking-tight">
-                  {exp.role}
-                </h3>
-                <div className="mt-1 text-sm font-medium text-muted-foreground">
-                  {exp.company}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {exp.desc}
-                </p>
-                <div
-                  className={`mt-4 flex flex-wrap gap-2 ${i % 2 === 0 ? "md:justify-end" : ""}`}
-                >
-                  {exp.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="rounded-md bg-secondary px-2 py-1 text-[11px] font-mono text-muted-foreground"
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+        <Position
+          role="Software Engineer"
+          company="OpenText"
+          period="Jan 2024 — Apr 2026"
+          highlights={[
+            "LangGraph",
+            "LangChain",
+            "RAG",
+            "Agentic AI",
+            "React",
+            "RESTful APIs",
+          ]}
+        >
+          <li>
+            Built a supervised agentic AI system with LangGraph to automate
+            approval graph generation, invoice approval, and data synthesis,
+            increasing team productivity by <strong>50%</strong>.
+          </li>
+          <li>
+            Built retrieval-augmented generation (RAG) pipelines with LangGraph
+            that cut support ticket resolution time by <strong>40%</strong>.
+          </li>
+          <li>
+            Collaborated on a modular React interface that made it easier to
+            integrate AI agents.
+          </li>
+        </Position>
 
-            <div className="absolute left-4 top-6 h-3 w-3 -translate-x-1/2 rounded-full bg-neon shadow-glow md:left-1/2 md:top-8" />
-          </div>
-        ))}
-      </div>
+        <Position
+          role="Associate Software Engineer"
+          company="OpenText"
+          location="Hyderabad"
+          period="Apr 2022 — Jan 2024"
+          highlights={["SAP", "ABAP", "VIM", "ALV Reports", "CDS Views"]}
+        >
+          <li>
+            Streamlined Vendor Invoice Management (VIM) workflows using logic
+            modules, module pool programming, and function modules.
+          </li>
+          <li>
+            Built ALV reports and dialog programs, including a custom report
+            comparing CDS and non-CDS views to reduce QA work.
+          </li>
+          <li>Led deployment and support of the VIM Web Approval Portal.</li>
+        </Position>
+
+        <Position
+          role="Development Engineer Intern"
+          company="OpenText"
+          period="Jan 2022 — Mar 2022"
+          highlights={[
+            "Selenium",
+            "Java",
+            "Test Automation",
+            "File Intelligence",
+          ]}
+        >
+          <li>
+            Used OpenText File Intelligence to identify, collect, and analyze
+            data from multiple sources.
+          </li>
+          <li>
+            Wrote Selenium automation scripts in Java to improve test coverage,
+            reliability, and repeatability across environments.
+          </li>
+        </Position>
+      </ol>
     </section>
   );
-};
-
-export default Experience;
+}
