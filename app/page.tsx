@@ -10,9 +10,9 @@ export default function Home() {
   return (
     <main className="flex flex-col">
       <About />
+      <Projects />
       <Hero />
       <Skills />
-      <Projects />
       <Experience />
       <Contact />
     </main>

@@ -24,7 +24,7 @@ const Hero = () => {
     },
   ];
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="capabilities" className="mx-auto max-w-6xl px-6 py-28">
       <div className="mb-14 flex items-end justify-between gap-6">
         <div>
           <div className="font-mono text-xs uppercase tracking-widest text-neon">
